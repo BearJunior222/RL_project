@@ -53,7 +53,7 @@ cd RL_project
 ### 3. 启动本地可视化与批量评测平台
 - **Windows**：直接双击 `start_platform.bat`（或激活环境后执行 `python platform_app.py --port 8765`）；
 - **macOS / Linux**：执行 `bash start_platform.sh` 或 `python3 platform_app.py --port 8765`；
-- 浏览器打开 **`http://127.0.0.1:8765`** 即可实时对比 8 个模型、切换 8 档难度、查看 `UAG-MBPO-FORK` 的 10 步危险可供性 $\hat{c}_t$ / 认知不确定性 $u_{\text{epi}}$ 实时遥测条，或拖入其他同学的独立模型进行横向批量评测（详见 [README_PLATFORM.md](README_PLATFORM.md)）。
+- 浏览器打开 **`http://127.0.0.1:8765`** 即可实时对比 8 个模型、切换 8 档难度（详见 [README_PLATFORM.md](README_PLATFORM.md)）。
 
 ### 常见 Windows 部署排错
 1. **没有安装 Conda 且 `Box2D` 编译失败**：请安装轻量 [Miniconda](https://docs.conda.io/en/latest/miniconda.html)（推荐 Python 3.10），然后直接重新运行 `setup_windows.bat` 
