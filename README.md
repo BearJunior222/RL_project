@@ -1,4 +1,4 @@
-# BipedalWalkerHardcore-v3 Reinforcement Learning Project
+Reinforcement Learning Project
 
 纯 PyTorch 实现的 `BipedalWalker-v3 (hardcore=True)` 连续控制强化学习完整工程，包含：
 - **核心训练源码**：单文件截断分位数评论家 **TQC** (`train.py`)、物理引导木桩专家与防遗忘蒸馏 (`stump_expert.py` / `supervised_stump_finetune.py` / `train_super_champion.py`)、路线 1 **CVaR 风险门控集成** (`build_route1_cvar_ensemble.py`) 与路线 4 **3-MLP 不确定性感知世界模型前瞻 `UAG-MBPO-FORK`** (`train_uag_mbpo_fork.py`)；
@@ -26,7 +26,7 @@
 
 ## 二、在其他 Windows 电脑上快速部署（3 步零踩坑）
 
-全新 Windows 电脑最容易踩的坑是 `pip install gymnasium[box2d]` 缺少 Visual C++ 编译器导致 `box2d-py` 编译失败，以及系统 `PATH` 命中微软商店假 `python.exe`。本仓库已针对性提供**一键零编译脚本**：
+本仓库已针对性提供**一键零编译脚本**：
 
 ### 1. 克隆仓库
 ```powershell
@@ -35,7 +35,7 @@ cd RL_project
 ```
 
 ### 2. 一键安装依赖（二选一）
-- **方式 A（强烈推荐 · 双击或命令行一键安装，自动优先走 Conda `conda-forge::pybox2d` 零编译）**：
+- **方式 A（双击或命令行一键安装）**：
   ```bat
   REM 仅用于评测、演示平台与 CPU 推理（轻量 CPU PyTorch，约 180 MB，极速安装）
   setup_windows.bat
@@ -56,9 +56,8 @@ cd RL_project
 - 浏览器打开 **`http://127.0.0.1:8765`** 即可实时对比 8 个模型、切换 8 档难度、查看 `UAG-MBPO-FORK` 的 10 步危险可供性 $\hat{c}_t$ / 认知不确定性 $u_{\text{epi}}$ 实时遥测条，或拖入其他同学的独立模型进行横向批量评测（详见 [README_PLATFORM.md](README_PLATFORM.md)）。
 
 ### 常见 Windows 部署排错
-1. **没有安装 Conda 且 `Box2D` 编译失败**：请安装轻量 [Miniconda](https://docs.conda.io/en/latest/miniconda.html)（推荐 Python 3.10），然后直接重新运行 `setup_windows.bat` 即可 30 秒通过 `conda-forge` 装好预编译 `pybox2d`。
+1. **没有安装 Conda 且 `Box2D` 编译失败**：请安装轻量 [Miniconda](https://docs.conda.io/en/latest/miniconda.html)（推荐 Python 3.10），然后直接重新运行 `setup_windows.bat` 
 2. **PyTorch 2.6+ 报错 `Weights only load failed`**：PyTorch 2.6 起 `torch.load` 默认 `weights_only=True`。仓库内所有脚本与 `eval.ipynb` 均已内置 `weights_only=False` 自动回退；外部脚本调用只需写 `torch.load('tqc.model', map_location='cpu', weights_only=False)` 或安装 `torch<2.6`。
-3. **中文路径下乱码**：`start_platform.bat` 与 `setup_windows.bat` 已强制开启 `PYTHONUTF8=1` 并采用纯 ASCII 编写，支持任意中文目录运行。
 
 ---
 
