@@ -24,7 +24,7 @@ Reinforcement Learning Project
 
 ---
 
-## 二、在其他 Windows 电脑上快速部署（3 步零踩坑）
+## 二、在其他 Windows 电脑上快速部署
 
 本仓库已针对性提供**一键零编译脚本**：
 
