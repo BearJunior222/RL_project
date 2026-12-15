@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BipedalWalker RL 本地评测与可视化平台</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1a2336;
+      --border: #263248;
+      --text: #e5edf8;
+      --muted: #93a4be;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --accent: #8b5cf6;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: radial-gradient(circle at top right, #162442 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 22px 40px;
+    }
+
+    /* Header & Mode Switcher */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand .pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .brand p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 6px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 20px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .mode-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .mode-btn.active {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    /* Model Indexer Bar */
+    .model-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1.4fr auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 1024px) {
+      .model-bar { grid-template-columns: 1fr; }
+    }
+    .field-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .field-inline label {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="number"], select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: #475569; background: #243047; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-success {
+      background: linear-gradient(135deg, #059669, var(--success));
+      border-color: transparent;
+      color: #fff;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .model-badge {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .model-badge.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+    }
+
+    /* Main Grid Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 14px 0 8px;
+    }
+    .section-label:first-child { margin-top: 0; }
+
+    /* Showcase Banner */
+    .showcase-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .showcase-box p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin: 6px 0 10px;
+    }
+    .showcase-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Preset Selector Grid */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .preset-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .preset-item:hover { border-color: #4b5e80; }
+    .preset-item.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.4);
+    }
+    .preset-item .pname { font-size: 12.5px; font-weight: 700; color: var(--text); }
+    .preset-item .pcat { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Custom Landform Panel */
+    .custom-panel {
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 9px;
+      display: none;
+    }
+    .custom-panel.show { display: block; }
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+    }
+    .check-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+    .slider-row input[type="range"] { flex: 1; }
+
+    /* Visual Stage */
+    .stage-wrap {
+      position: relative;
+      background: #060913;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 3 / 2;
+      max-height: 490px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .stage-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .status-chip {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(4px);
+    }
+    .status-chip.running { border-color: var(--primary); color: #93c5fd; }
+    .status-chip.success { border-color: var(--success); color: #6ee7b7; background: rgba(6, 78, 59, 0.85); }
+    .status-chip.failed { border-color: var(--danger); color: #fca5a5; background: rgba(127, 29, 29, 0.85); }
+    .status-chip.showcase { border-color: var(--warn); color: #fde68a; background: rgba(120, 53, 15, 0.85); }
+
+    /* Telemetry Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .kpi .klabel { font-size: 11.5px; color: var(--muted); }
+    .kpi .kval { font-size: 22px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi .ksub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .kpi.highlight {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.06));
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .kpi.highlight .kval { color: #34d399; }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #c4b5fd;
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 820px) {
+      .sub-grid { grid-template-columns: 1fr; }
+    }
+    .motor-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .motor-track {
+      position: relative;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .motor-mid {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #475569;
+    }
+    .motor-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--primary);
+      transition: all 0.08s linear;
+    }
+
+    /* Playback Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-left: auto;
+    }
+    .speed-btn {
+      border: none;
+      background: var(--bg);
+      color: var(--muted);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .speed-btn.active { background: var(--primary); color: #fff; }
+
+    /* Batch Mode Specifics */
+    .batch-diff-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .diff-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .diff-check:hover { border-color: #4b5e80; }
+    .diff-check input { margin-top: 3px; accent-color: var(--primary); }
+    .diff-check .dtitle { font-size: 13px; font-weight: 700; }
+    .diff-check .ddesc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-bar {
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    canvas.chart-canvas {
+      width: 100%;
+      height: 230px;
+      display: block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    canvas.spark-canvas {
+      width: 100%;
+      height: 125px;
+      display: block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .table-wrap {
+      margin-top: 14px;
+      max-height: 340px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #162033;
+      color: var(--muted);
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+    tbody td {
+      padding: 8px 11px;
+      border-bottom: 1px solid rgba(38, 50, 72, 0.65);
+    }
+    tbody tr:hover { background: rgba(59, 130, 246, 0.08); }
+
+    .badge-pass {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .badge-fail {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #1e293b;
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header + Mode Switcher -->
+    <div class="topbar">
+      <div class="brand">
+        <h1>
+          🤖 BipedalWalker RL 本地评测与可视化平台
+          <span class="pill">CS100709 · TQC</span>
+        </h1>
+        <p>支持本地模型自动索引 · 全地貌随机地形生成（草地/木桩/上下楼梯/深坑/自定义）· 实时可视运行与多难度批量成功率评测</p>
+      </div>
+      <div class="mode-switch">
+        <button id="tab-visual" class="mode-btn active" onclick="switchMode('visual')">🎬 可视运行模式</button>
+        <button id="tab-batch" class="mode-btn" onclick="switchMode('batch')">📊 批量多难度评测</button>
+      </div>
+    </div>
+
+    <!-- Local Model Indexer Strip -->
+    <div class="model-bar">
+      <div class="field-inline">
+        <label for="model-dir">本地模型目录</label>
+        <input id="model-dir" type="text" placeholder="留空默认扫描当前项目目录" />
+        <button class="btn" onclick="scanModels()">🔍 索引模型</button>
+      </div>
+      <div class="field-inline">
+        <label for="model-select">已索引模型</label>
+        <select id="model-select" onchange="loadSelectedModel()"></select>
+      </div>
+      <div id="model-status" class="model-badge warn">正在索引本地模型...</div>
+    </div>
+
+    <!-- ==================== VISUAL MODE ==================== -->
+    <div id="view-visual" class="grid-2">
+      <!-- Left Visual Controls -->
+      <div class="card">
+        <div class="showcase-box">
+          <div style="font-size:13.5px;font-weight:700;color:#6ee7b7;">🏆 成功通关动画展示（已验证满分）</div>
+          <p id="showcase-desc">官方 Hardcore 地形 (Seed=1) 实录：跨越木桩、楼梯与深坑障碍，最终得分 317.86 分。</p>
+          <div class="showcase-actions">
+            <button class="btn btn-success btn-sm" onclick="showShowcaseGif()">🎞 播放成功动画</button>
+            <button class="btn btn-sm" onclick="replayShowcaseLive()">⚡ 实时复现 Seed=1</button>
+          </div>
+        </div>
+
+        <div class="section-label">1. 选择地图难度与地貌</div>
+        <div id="visual-preset-grid" class="preset-grid"></div>
+
+        <!-- Custom Landforms for Visual Mode -->
+        <div id="visual-custom-panel" class="custom-panel">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:#93c5fd;">自定义地貌组合</div>
+          <div class="check-row">
+            <label><input type="checkbox" id="vc-stump" checked /> 木桩 (Stump)</label>
+            <label><input type="checkbox" id="vc-stairs" checked /> 上下楼梯 (Stairs)</label>
+            <label><input type="checkbox" id="vc-pit" checked /> 深坑 (Pit)</label>
+          </div>
+          <div class="slider-row">
+            <span>草地起伏度</span>
+            <input type="range" id="vc-rough" min="0" max="2.0" step="0.1" value="1.0"
+                   oninput="document.getElementById('vc-rough-val').textContent=this.value" />
+            <span id="vc-rough-val" style="width:28px;text-align:right;">1.0</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label style="font-size:11.5px;color:var(--muted);">障碍密度</label>
+              <select id="vc-density">
+                <option value="sparse">稀疏 (简单)</option>
+                <option value="standard" selected>标准 (官方)</option>
+                <option value="dense">密集 (困难)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:11.5px;color:var(--muted);">障碍尺寸</label>
+              <select id="vc-intensity">
+                <option value="mild">温和</option>
+                <option value="standard" selected>标准</option>
+                <option value="hard">极限</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-label">2. 随机地形种子与运行控制</div>
+        <div class="field-inline" style="margin-bottom:10px;">
+          <input id="visual-seed" type="number" placeholder="留空或点击随机生成" />
+          <button class="btn" onclick="randomizeVisualSeed()">🎲 随机地形</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px;">
+          <button id="btn-vis-start" class="btn btn-primary" onclick="startVisualRun(false)">▶ 开始可视化运行</button>
+          <button class="btn btn-success" onclick="startVisualRun(true)" title="直接生成全新随机种子并运行">🎲 随机并运行</button>
+        </div>
+
+        <div class="toolbar">
+          <button id="btn-vis-pause" class="btn btn-sm" onclick="toggleVisualPause()">⏸ 暂停</button>
+          <button class="btn btn-danger btn-sm" onclick="stopVisualRun()">⏹ 停止</button>
+          <div class="speed-group">
+            <button class="speed-btn" onclick="setVisualSpeed(0.5, this)">0.5x</button>
+            <button class="speed-btn active" onclick="setVisualSpeed(1.0, this)">1x</button>
+            <button class="speed-btn" onclick="setVisualSpeed(2.0, this)">2x</button>
+            <button class="speed-btn" onclick="setVisualSpeed(4.0, this)">4x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual Live Stage -->
+      <div class="card">
+        <div class="card-title">
+          <span id="stage-title">🏆 成功通关动画展示（Official Hardcore · Seed=1）</span>
+          <span id="stage-meta" style="font-size:12px;color:var(--muted);">随时可点击左侧「随机并运行」进入实时渲染</span>
+        </div>
+
+        <div class="stage-wrap">
+          <img id="stage-img" src="" alt="BipedalWalker 渲染画布" />
+          <div class="stage-overlay">
+            <span id="vis-status-chip" class="status-chip showcase">🏆 预设成功动画 · 317.86 分</span>
+            <span id="vis-seed-chip" class="status-chip">Seed: 1</span>
+          </div>
+        </div>
+
+        <div id="vis-landforms" class="tag-row">
+          <span style="font-size:12px;color:var(--muted);">当前地形地貌：</span>
+          <span class="tag">起伏草地</span>
+          <span class="tag">木桩</span>
+          <span class="tag">上下楼梯</span>
+          <span class="tag">深坑</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="klabel">当前步数</div>
+            <div id="vis-step" class="kval">0</div>
+            <div id="vis-max-step" class="ksub">/ 2000 steps</div>
+          </div>
+          <div class="kpi">
+            <div class="klabel">单步奖励</div>
+            <div id="vis-last-r" class="kval">0.00</div>
+            <div class="ksub">Instant Reward</div>
+          </div>
+          <div class="kpi highlight">
+            <div class="klabel">累计总分</div>
+            <div id="vis-total-r" class="kval">317.86</div>
+            <div class="ksub">通关线 ≥ 300</div>
+          </div>
+          <div class="kpi">
+            <div class="klabel">当前难度</div>
+            <div id="vis-diff-name" class="kval" style="font-size:16px;padding-top:4px;">L3 官方困难</div>
+            <div id="vis-model-name" class="ksub">tqc.model</div>
+          </div>
+        </div>
+
+        <div id="wm-telemetry-bar" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;">
+          <span style="font-weight:700;color:var(--accent);">🧠 安全前瞻遥测</span>
+          <span id="wm-tel-content" style="color:var(--text);"></span>
+        </div>
+
+        <div class="sub-grid">
+          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;">
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:10px;">4 关节电机实时输出 [-1, 1]</div>
+            <div class="motor-row"><span>左髋 Hip1</span><div class="motor-track"><div class="motor-mid"></div><div id="mbar-0" class="motor-fill"></div></div><span id="mval-0">0.00</span></div>
+            <div class="motor-row"><span>左膝 Knee1</span><div class="motor-track"><div class="motor-mid"></div><div id="mbar-1" class="motor-fill"></div></div><span id="mval-1">0.00</span></div>
+            <div class="motor-row"><span>右髋 Hip2</span><div class="motor-track"><div class="motor-mid"></div><div id="mbar-2" class="motor-fill"></div></div><span id="mval-2">0.00</span></div>
+            <div class="motor-row" style="margin-bottom:0;"><span>右膝 Knee2</span><div class="motor-track"><div class="motor-mid"></div><div id="mbar-3" class="motor-fill"></div></div><span id="mval-3">0.00</span></div>
+          </div>
+          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;">
+            <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">实时累计得分曲线</div>
+            <canvas id="spark-canvas" class="spark-canvas" width="460" height="125"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== BATCH EVALUATION MODE ==================== -->
+    <div id="view-batch" class="grid-2 hidden">
+      <!-- Left Batch Config -->
+      <div class="card">
+        <div class="card-title">
+          <span>批量选择地图难度（全地貌覆盖）</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <button class="btn btn-sm" onclick="selectBatchGroup('all')">全选 (8档)</button>
+          <button class="btn btn-sm" onclick="selectBatchGroup('ladder')">梯度难度</button>
+          <button class="btn btn-sm" onclick="selectBatchGroup('landforms')">专项地貌</button>
+          <button class="btn btn-sm" onclick="selectBatchGroup('hardcore')">仅官方Hardcore</button>
+        </div>
+
+        <div id="batch-diff-list" class="batch-diff-list"></div>
+
+        <!-- Custom Landforms for Batch Mode -->
+        <div id="batch-custom-panel" class="custom-panel">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:#93c5fd;">自定义地貌参数</div>
+          <div class="check-row">
+            <label><input type="checkbox" id="bc-stump" checked /> 木桩</label>
+            <label><input type="checkbox" id="bc-stairs" checked /> 楼梯</label>
+            <label><input type="checkbox" id="bc-pit" checked /> 深坑</label>
+          </div>
+          <div class="slider-row">
+            <span>起伏度</span>
+            <input type="range" id="bc-rough" min="0" max="2.0" step="0.1" value="1.2"
+                   oninput="document.getElementById('bc-rough-val').textContent=this.value" />
+            <span id="bc-rough-val" style="width:28px;text-align:right;">1.2</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <select id="bc-density">
+              <option value="sparse">密度：稀疏</option>
+              <option value="standard" selected>密度：标准</option>
+              <option value="dense">密度：密集</option>
+            </select>
+            <select id="bc-intensity">
+              <option value="mild">强度：温和</option>
+              <option value="standard" selected>强度：标准</option>
+              <option value="hard">强度：极限</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-label">评测参数设置</div>
+        <div style="margin-bottom:10px;">
+          <label style="font-size:12px;color:var(--muted);">成功判定标准</label>
+          <select id="batch-pass-mode" onchange="toggleThresholdInput()">
+            <option value="score" selected>严格官方标准（Reward ≥ 300 达标 · 默认）</option>
+            <option value="goal">物理抵达终点（不摔倒过线即成功）</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+          <div>
+            <label style="font-size:12px;color:var(--muted);">每难度随机地图数</label>
+            <input id="batch-maps" type="number" min="1" max="100" value="10" />
+          </div>
+          <div id="threshold-wrap">
+            <label style="font-size:12px;color:var(--muted);">官方达标分数线</label>
+            <input id="batch-threshold" type="number" value="300" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div>
+            <label style="font-size:12px;color:var(--muted);">地形随机方式</label>
+            <select id="batch-seed-mode" onchange="toggleBaseSeed()">
+              <option value="random" selected>每次全新随机生成</option>
+              <option value="fixed">固定起始种子 (可复现)</option>
+            </select>
+          </div>
+          <div id="base-seed-wrap" class="hidden">
+            <label style="font-size:12px;color:var(--muted);">起始种子</label>
+            <input id="batch-base-seed" type="number" value="1000" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+          <button id="btn-batch-start" class="btn btn-primary" onclick="startBatchEval()">🚀 开始批量评测</button>
+          <button id="btn-batch-stop" class="btn btn-danger" onclick="stopBatchEval()" disabled>⏹ 停止</button>
+        </div>
+      </div>
+
+      <!-- Right Batch Results Dashboard -->
+      <div class="card">
+        <div class="card-title">
+          <span>批量评测结果与成功率看板</span>
+          <span id="batch-status-text" style="font-size:12.5px;color:var(--muted);">等待开始评测</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="batch-prog-label">进度：0 / 0 张地图</span>
+            <span id="batch-elapsed">耗时：0.0s</span>
+          </div>
+          <div class="progress-bar"><div id="batch-prog-fill" class="progress-fill"></div></div>
+        </div>
+
+        <div class="kpi-grid" style="margin-top:0;margin-bottom:14px;">
+          <div class="kpi highlight">
+            <div class="klabel">总体成功率</div>
+            <div id="bk-rate" class="kval">--%</div>
+            <div id="bk-passed" class="ksub">通关 0 / 0</div>
+          </div>
+          <div class="kpi">
+            <div class="klabel">总体平均分</div>
+            <div id="bk-mean" class="kval">--</div>
+            <div id="bk-std" class="ksub">± --</div>
+          </div>
+          <div class="kpi">
+            <div class="klabel">最高单局分</div>
+            <div id="bk-max" class="kval">--</div>
+            <div class="ksub">Max Reward</div>
+          </div>
+          <div class="kpi">
+            <div class="klabel">最低单局分</div>
+            <div id="bk-min" class="kval">--</div>
+            <div class="ksub">Min Reward</div>
+          </div>
+        </div>
+
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">各难度成功率 (%) 与平均得分对比</div>
+        <canvas id="batch-chart" class="chart-canvas" width="880" height="230"></canvas>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>难度</th>
+                <th>随机种子</th>
+                <th>随机生成的地貌组成</th>
+                <th>步数 / 进度</th>
+                <th>得分</th>
+                <th>结果</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody">
+              <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">请在左侧勾选一个或多个地图难度，点击「开始批量评测」</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let PRESETS = [];
+    let MODELS = [];
+    let CURRENT_MODEL_PATH = "";
+    let VISUAL_DIFF = "hardcore";
+    let VISUAL_SPEED = 1.0;
+    let VISUAL_PAUSED = false;
+    let SHOWCASE_INFO = null;
+    let SHOWING_SHOWCASE = true;
+    let visPollTimer = null;
+    let batchPollTimer = null;
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function switchMode(mode) {
+      const isVis = mode === "visual";
+      document.getElementById("tab-visual").classList.toggle("active", isVis);
+      document.getElementById("tab-batch").classList.toggle("active", !isVis);
+      document.getElementById("view-visual").classList.toggle("hidden", !isVis);
+      document.getElementById("view-batch").classList.toggle("hidden", isVis);
+    }
+
+    async function apiGet(url) {
+      const r = await fetch(url);
+      return await r.json();
+    }
+
+    async function apiPost(url, data) {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data || {})
+      });
+      return await r.json();
+    }
+
+    /* ==================== MODEL INDEXER ==================== */
+    async function scanModels() {
+      const dirVal = document.getElementById("model-dir").value.trim();
+      const q = dirVal ? `?dir=${encodeURIComponent(dirVal)}` : "";
+      const res = await apiGet(`/api/models${q}`);
+      const sel = document.getElementById("model-select");
+      const badge = document.getElementById("model-status");
+
+      if (!res.ok) {
+        badge.className = "model-badge warn";
+        badge.textContent = res.error || "扫描失败";
+        toast(res.error || "目录扫描失败");
+        return;
+      }
+
+      if (!dirVal && res.dir) {
+        document.getElementById("model-dir").value = res.dir;
+      }
+
+      MODELS = res.models || [];
+      sel.innerHTML = "";
+      if (MODELS.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "未在该目录找到 .model / .pt 文件";
+        sel.appendChild(opt);
+        badge.className = "model-badge warn";
+        badge.textContent = "未发现可用模型";
+        CURRENT_MODEL_PATH = "";
+        return;
+      }
+
+      MODELS.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.path;
+        const tag = m.recommended ? "★推荐 " : (m.kind === "checkpoint" ? "[训练断点] " : "");
+        opt.textContent = `${tag}${m.rel_path}  (${m.size_kb} KB · ${m.mtime})`;
+        sel.appendChild(opt);
+      });
+
+      const defaultModel = MODELS.find(m => m.kind === "agent") || MODELS[0];
+      sel.value = defaultModel.path;
+      await loadSelectedModel();
+    }
+
+    async function loadSelectedModel() {
+      const path = document.getElementById("model-select").value;
+      const badge = document.getElementById("model-status");
+      if (!path) return;
+      badge.className = "model-badge warn";
+      badge.textContent = "正在加载模型...";
+      const res = await apiPost("/api/models/load", { model_path: path });
+      if (!res.ok) {
+        badge.className = "model-badge warn";
+        badge.textContent = "模型不兼容";
+        toast(res.error || "模型加载失败");
+        return;
+      }
+      CURRENT_MODEL_PATH = res.model.path;
+      badge.className = "model-badge";
+      badge.textContent = `✓ ${res.model.name} (${res.model.size_kb} KB · ${res.model.param_count.toLocaleString()} params)`;
+      document.getElementById("vis-model-name").textContent = res.model.name;
+    }
+
+    /* ==================== PRESETS ==================== */
+    async function loadPresets() {
+      const res = await apiGet("/api/presets");
+      PRESETS = res.presets || [];
+
+      // Visual preset grid
+      const vgrid = document.getElementById("visual-preset-grid");
+      vgrid.innerHTML = "";
+      const allVis = [...PRESETS, { id: "custom", short_name: "自定义地貌", category: "自由组合", description: "自由勾选木桩、楼梯、深坑与草地起伏" }];
+      allVis.forEach(p => {
+        const div = document.createElement("button");
+        div.className = `preset-item ${p.id === VISUAL_DIFF ? "active" : ""}`;
+        div.dataset.id = p.id;
+        div.title = p.description;
+        div.innerHTML = `<div class="pname">${p.short_name}</div><div class="pcat">${p.category}</div>`;
+        div.onclick = () => selectVisualDiff(p.id);
+        vgrid.appendChild(div);
+      });
+
+      // Batch difficulty checkboxes
+      const blist = document.getElementById("batch-diff-list");
+      blist.innerHTML = "";
+      const defaultChecked = new Set(["normal", "medium", "hardcore", "stumps", "stairs", "pits"]);
+      allVis.forEach(p => {
+        const lab = document.createElement("label");
+        lab.className = "diff-check";
+        lab.innerHTML = `
+          <input type="checkbox" class="batch-diff-cb" value="${p.id}" ${defaultChecked.has(p.id) ? "checked" : ""}
+                 onchange="onBatchDiffToggle()" />
+          <div>
+            <div class="dtitle">${p.name || p.short_name}</div>
+            <div class="ddesc">${p.description}</div>
+          </div>`;
+        blist.appendChild(lab);
+      });
+    }
+
+    function selectVisualDiff(id) {
+      VISUAL_DIFF = id;
+      document.querySelectorAll("#visual-preset-grid .preset-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.id === id);
+      });
+      document.getElementById("visual-custom-panel").classList.toggle("show", id === "custom");
+    }
+
+    function onBatchDiffToggle() {
+      const customCb = document.querySelector('.batch-diff-cb[value="custom"]');
+      document.getElementById("batch-custom-panel").classList.toggle("show", customCb && customCb.checked);
+    }
+
+    function selectBatchGroup(group) {
+      const sets = {
+        all: new Set(["normal", "medium", "hardcore", "stumps", "stairs", "pits", "hills", "extreme"]),
+        ladder: new Set(["normal", "medium", "hardcore", "extreme"]),
+        landforms: new Set(["stumps", "stairs", "pits", "hills"]),
+        hardcore: new Set(["hardcore"]),
+      };
+      const target = sets[group] || new Set(["hardcore"]);
+      document.querySelectorAll(".batch-diff-cb").forEach(cb => {
+        cb.checked = target.has(cb.value);
+      });
+      onBatchDiffToggle();
+    }
+
+    function getCustomConfig(prefix) {
+      return {
+        enable_stump: document.getElementById(`${prefix}-stump`).checked,
+        enable_stairs: document.getElementById(`${prefix}-stairs`).checked,
+        enable_pit: document.getElementById(`${prefix}-pit`).checked,
+        roughness: parseFloat(document.getElementById(`${prefix}-rough`).value),
+        density: document.getElementById(`${prefix}-density`).value,
+        intensity: document.getElementById(`${prefix}-intensity`).value,
+      };
+    }
+
+    /* ==================== SHOWCASE & VISUAL MODE ==================== */
+    async function loadShowcase() {
+      SHOWCASE_INFO = await apiGet("/api/showcase/info");
+      if (SHOWCASE_INFO && SHOWCASE_INFO.available) {
+        document.getElementById("showcase-desc").textContent = SHOWCASE_INFO.description;
+        showShowcaseGif();
+      }
+    }
+
+    async function showShowcaseGif() {
+      await apiPost("/api/visual/control", { action: "stop" });
+      SHOWING_SHOWCASE = true;
+      stopVisualPolling();
+      if (!SHOWCASE_INFO || !SHOWCASE_INFO.available) {
+        toast("未找到预设动画文件，请先点击实时运行。");
+        return;
+      }
+      const img = document.getElementById("stage-img");
+      img.src = `${SHOWCASE_INFO.gif_url}?t=${Date.now()}`;
+      document.getElementById("stage-title").textContent = "🏆 预设成功通关动画（Official Hardcore · Seed=1）";
+      document.getElementById("stage-meta").textContent = "TQC Model Soup 最终冠军模型实录（150 组未见 Hardcore 94% 通关）· 循环播放";
+      const chip = document.getElementById("vis-status-chip");
+      chip.className = "status-chip showcase";
+      chip.textContent = `🏆 预设成功动画 · ${SHOWCASE_INFO.reward} 分`;
+      document.getElementById("vis-seed-chip").textContent = `Seed: ${SHOWCASE_INFO.seed}`;
+      document.getElementById("vis-total-r").textContent = SHOWCASE_INFO.reward.toFixed(2);
+      document.getElementById("vis-diff-name").textContent = "L3 官方困难";
+    }
+
+    function replayShowcaseLive() {
+      selectVisualDiff("hardcore");
+      document.getElementById("visual-seed").value = SHOWCASE_INFO ? SHOWCASE_INFO.seed : 1;
+      startVisualRun(false);
+    }
+
+    function randomizeVisualSeed() {
+      const s = Math.floor(Math.random() * 99999) + 1;
+      document.getElementById("visual-seed").value = s;
+      return s;
+    }
+
+    async function startVisualRun(forceRandom) {
+      if (!CURRENT_MODEL_PATH) {
+        toast("请先索引并选择一个可用的本地模型！");
+        return;
+      }
+      let seedVal = document.getElementById("visual-seed").value.trim();
+      let seed = forceRandom || !seedVal ? randomizeVisualSeed() : parseInt(seedVal, 10);
+
+      const res = await apiPost("/api/visual/start", {
+        model_path: CURRENT_MODEL_PATH,
+        difficulty: VISUAL_DIFF,
+        custom_config: VISUAL_DIFF === "custom" ? getCustomConfig("vc") : null,
+        seed: seed,
+        pass_threshold: 300.0,
+        speed: VISUAL_SPEED,
+      });
+
+      if (!res.ok) {
+        toast(res.error || "启动可视化运行失败");
+        return;
+      }
+
+      SHOWING_SHOWCASE = false;
+      VISUAL_PAUSED = false;
+      document.getElementById("btn-vis-pause").textContent = "⏸ 暂停";
+      document.getElementById("stage-title").textContent = `🎬 实时物理仿真运行中（Seed=${res.seed}）`;
+      document.getElementById("stage-meta").textContent = `模型：${res.model.name} · 实时 MJPEG 视频流`;
+      // Attach live MJPEG stream
+      document.getElementById("stage-img").src = `/api/visual/stream?t=${Date.now()}`;
+      startVisualPolling();
+    }
+
+    async function toggleVisualPause() {
+      if (SHOWING_SHOWCASE) return;
+      VISUAL_PAUSED = !VISUAL_PAUSED;
+      await apiPost("/api/visual/control", { action: VISUAL_PAUSED ? "pause" : "resume" });
+      document.getElementById("btn-vis-pause").textContent = VISUAL_PAUSED ? "▶ 继续" : "⏸ 暂停";
+    }
+
+    async function stopVisualRun() {
+      await apiPost("/api/visual/control", { action: "stop" });
+      stopVisualPolling();
+      const chip = document.getElementById("vis-status-chip");
+      chip.className = "status-chip";
+      chip.textContent = "⏹ 已停止";
+    }
+
+    async function setVisualSpeed(spd, btn) {
+      VISUAL_SPEED = spd;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (!SHOWING_SHOWCASE) {
+        await apiPost("/api/visual/control", { action: "speed", speed: spd });
+      }
+    }
+
+    function startVisualPolling() {
+      stopVisualPolling();
+      visPollTimer = setInterval(pollVisualTelemetry, 180);
+    }
+
+    function stopVisualPolling() {
+      if (visPollTimer) {
+        clearInterval(visPollTimer);
+        visPollTimer = null;
+      }
+    }
+
+    async function pollVisualTelemetry() {
+      if (SHOWING_SHOWCASE) return;
+      const t = await apiGet("/api/visual/telemetry");
+      document.getElementById("vis-step").textContent = t.step;
+      document.getElementById("vis-max-step").textContent = `/ ${t.max_steps} steps`;
+      document.getElementById("vis-last-r").textContent = (t.last_reward >= 0 ? "+" : "") + Number(t.last_reward).toFixed(2);
+      document.getElementById("vis-total-r").textContent = Number(t.total_reward).toFixed(2);
+      document.getElementById("vis-diff-name").textContent = t.difficulty_name || t.difficulty;
+      document.getElementById("vis-seed-chip").textContent = `Seed: ${t.seed ?? "-"}`;
+
+      const chip = document.getElementById("vis-status-chip");
+      if (t.status === "running") {
+        chip.className = "status-chip running";
+        const pctStr = t.progress_pct != null ? ` · 进度 ${t.progress_pct}%` : "";
+        chip.textContent = t.paused ? "⏸ 已暂停" : `▶ 运行中 · ${t.speed}x${pctStr}`;
+      } else if (t.status === "success") {
+        chip.className = "status-chip success";
+        chip.textContent = `🎉 官方达标通关 (≥300) · ${Number(t.total_reward).toFixed(1)} 分`;
+        stopVisualPolling();
+      } else if (t.status === "goal_under_threshold") {
+        chip.className = "status-chip showcase";
+        chip.textContent = `⚠️ 已过终点未满 300 · ${Number(t.total_reward).toFixed(1)} 分`;
+        stopVisualPolling();
+      } else if (t.status === "timeout") {
+        chip.className = "status-chip showcase";
+        chip.textContent = `⏱ 超时未达终点 (${t.progress_pct ?? 0}%) · ${Number(t.total_reward).toFixed(1)} 分`;
+        stopVisualPolling();
+      } else if (t.status === "failed") {
+        chip.className = "status-chip failed";
+        chip.textContent = `💥 摔倒结束 (${t.progress_pct ?? 0}%) · ${Number(t.total_reward).toFixed(1)} 分`;
+        stopVisualPolling();
+      } else if (t.status === "error") {
+        chip.className = "status-chip failed";
+        chip.textContent = `错误: ${t.error}`;
+        stopVisualPolling();
+      }
+
+      // Landform tags
+      const lf = (t.terrain_stats && t.terrain_stats.landforms) || [];
+      if (lf.length > 0) {
+        document.getElementById("vis-landforms").innerHTML =
+          `<span style="font-size:12px;color:var(--muted);">本随机地形包含地貌：</span>` +
+          lf.map(x => `<span class="tag">${x}</span>`).join("");
+      }
+
+      // 4 joint motors
+      const acts = t.actions || [0, 0, 0, 0];
+      for (let i = 0; i < 4; i++) {
+        const v = Math.max(-1, Math.min(1, acts[i] || 0));
+        const bar = document.getElementById(`mbar-${i}`);
+        const val = document.getElementById(`mval-${i}`);
+        if (v >= 0) {
+          bar.style.left = "50%";
+          bar.style.width = `${v * 50}%`;
+          bar.style.background = "#10b981";
+        } else {
+          bar.style.left = `${50 + v * 50}%`;
+          bar.style.width = `${-v * 50}%`;
+          bar.style.background = "#3b82f6";
+        }
+        val.textContent = v.toFixed(2);
+      }
+
+      drawSparkline(t.reward_curve || []);
+
+      // World-model / CVaR safety telemetry HUD (shown automatically for UAGForkAgent & CriticGatedEnsembleAgent)
+      const wmBar = document.getElementById("wm-telemetry-bar");
+      const wmTxt = document.getElementById("wm-tel-content");
+      const wm = t.world_model || {};
+      if (wm && Object.keys(wm).length > 0) {
+        wmBar.classList.remove("hidden");
+        if (wm.hazard_prob != null) {
+          const hazPct = (Number(wm.hazard_prob) * 100).toFixed(1);
+          const wRelPct = (Number(wm.w_rel) * 100).toFixed(1);
+          const badge = wm.shield_triggered
+            ? `<span class="tag" style="background:#dc2626;color:#fff;">🛡 2-Step 护盾已介入</span>`
+            : (wm.probed ? `<span class="tag" style="background:#d97706;color:#fff;">🔍 想象试探中</span>` : `<span class="tag">✓ 安全直通</span>`);
+          wmTxt.innerHTML =
+            `10步危险可供性 ĉ_t: <b>${hazPct}%</b> · 认知不确定性 u_epi: <b>${Number(wm.u_epi).toFixed(4)}</b> · 可靠性门控 w_rel: <b>${wRelPct}%</b> ${badge}`;
+        } else if (wm.chosen_name != null) {
+          const sw = wm.switched
+            ? `<span class="tag" style="background:#d97706;color:#fff;">⚡ CVaR 安全切换</span>`
+            : `<span class="tag">主策略稳定</span>`;
+          wmTxt.innerHTML =
+            `当前激活策略: <b>${wm.chosen_name}</b> · CVaR_0.25: <b>${Number(wm.cvar_chosen).toFixed(1)}</b> ${sw}`;
+        }
+      } else {
+        wmBar.classList.add("hidden");
+      }
+    }
+
+    function drawSparkline(points) {
+      const cv = document.getElementById("spark-canvas");
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#0b1120";
+      ctx.fillRect(0, 0, W, H);
+
+      if (points.length < 2) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "12px sans-serif";
+        ctx.fillText("等待实时奖励曲线...", 16, H / 2);
+        return;
+      }
+
+      const pad = { l: 36, r: 12, t: 12, b: 18 };
+      const xs = points.map(p => p[0]);
+      const ys = points.map(p => p[1]);
+      const minY = Math.min(-20, ...ys);
+      const maxY = Math.max(320, ...ys);
+      const maxX = Math.max(10, xs[xs.length - 1]);
+
+      const sx = x => pad.l + (x / maxX) * (W - pad.l - pad.r);
+      const sy = y => H - pad.b - ((y - minY) / (maxY - minY + 1e-6)) * (H - pad.t - pad.b);
+
+      // 300 threshold line
+      const y300 = sy(300);
+      ctx.strokeStyle = "rgba(16,185,129,0.45)";
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y300);
+      ctx.lineTo(W - pad.r, y300);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#34d399";
+      ctx.font = "10px sans-serif";
+      ctx.fillText("300", 6, y300 + 3);
+
+      // Zero line
+      const y0 = sy(0);
+      ctx.strokeStyle = "rgba(148,163,184,0.25)";
+      ctx.beginPath();
+      ctx.moveTo(pad.l, y0);
+      ctx.lineTo(W - pad.r, y0);
+      ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("0", 16, y0 + 3);
+
+      // Curve
+      ctx.strokeStyle = "#3b82f6";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      points.forEach((p, idx) => {
+        const px = sx(p[0]), py = sy(p[1]);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+    }
+
+    /* ==================== BATCH EVALUATION MODE ==================== */
+    function toggleBaseSeed() {
+      const m = document.getElementById("batch-seed-mode").value;
+      document.getElementById("base-seed-wrap").classList.toggle("hidden", m !== "fixed");
+    }
+
+    function toggleThresholdInput() {
+      const pm = document.getElementById("batch-pass-mode").value;
+      document.getElementById("threshold-wrap").style.opacity = pm === "score" ? "1.0" : "0.55";
+    }
+
+    async function startBatchEval() {
+      if (!CURRENT_MODEL_PATH) {
+        toast("请先索引并选择一个可用的本地模型！");
+        return;
+      }
+      const diffs = Array.from(document.querySelectorAll(".batch-diff-cb:checked")).map(cb => cb.value);
+      if (diffs.length === 0) {
+        toast("请至少勾选一个地图难度！");
+        return;
+      }
+
+      const mapsPer = parseInt(document.getElementById("batch-maps").value, 10) || 10;
+      const passMode = document.getElementById("batch-pass-mode").value;
+      const threshold = parseFloat(document.getElementById("batch-threshold").value) || 300;
+      const seedMode = document.getElementById("batch-seed-mode").value;
+      const baseSeed = seedMode === "fixed" ? parseInt(document.getElementById("batch-base-seed").value, 10) : null;
+
+      const res = await apiPost("/api/batch/start", {
+        model_path: CURRENT_MODEL_PATH,
+        difficulties: diffs,
+        custom_config: diffs.includes("custom") ? getCustomConfig("bc") : null,
+        maps_per_difficulty: mapsPer,
+        pass_mode: passMode,
+        pass_threshold: threshold,
+        seed_mode: seedMode,
+        base_seed: baseSeed,
+      });
+
+      if (!res.ok) {
+        toast(res.error || "启动批量评测失败");
+        return;
+      }
+
+      document.getElementById("btn-batch-start").disabled = true;
+      document.getElementById("btn-batch-stop").disabled = false;
+      toast(`已开始批量评测：共 ${res.total} 张随机地形`);
+      startBatchPolling();
+    }
+
+    async function stopBatchEval() {
+      await apiPost("/api/batch/stop", {});
+      toast("正在停止批量评测...");
+    }
+
+    function startBatchPolling() {
+      stopBatchPolling();
+      pollBatchStatus();
+      batchPollTimer = setInterval(pollBatchStatus, 450);
+    }
+
+    function stopBatchPolling() {
+      if (batchPollTimer) {
+        clearInterval(batchPollTimer);
+        batchPollTimer = null;
+      }
+    }
+
+    async function pollBatchStatus() {
+      const st = await apiGet("/api/batch/status");
+      const pct = st.total > 0 ? Math.round((st.completed / st.total) * 100) : 0;
+      document.getElementById("batch-prog-fill").style.width = `${pct}%`;
+      document.getElementById("batch-prog-label").textContent =
+        `进度：${st.completed} / ${st.total} 张地图 (${pct}%)` + (st.current_difficulty ? ` · 当前：${st.current_difficulty}` : "");
+      document.getElementById("batch-elapsed").textContent = `耗时：${Number(st.elapsed_sec || 0).toFixed(1)}s`;
+
+      const statusText = document.getElementById("batch-status-text");
+      if (st.status === "running") {
+        statusText.textContent = `正在评测 ${st.model_name}...`;
+        statusText.style.color = "#93c5fd";
+      } else if (st.status === "done") {
+        statusText.textContent = `✅ 评测完成（模型：${st.model_name}）`;
+        statusText.style.color = "#34d399";
+        document.getElementById("btn-batch-start").disabled = false;
+        document.getElementById("btn-batch-stop").disabled = true;
+        stopBatchPolling();
+      } else if (st.status === "stopped") {
+        statusText.textContent = `⏹ 已手动中止（保留已完成 ${st.completed} 局统计）`;
+        statusText.style.color = "#fcd34d";
+        document.getElementById("btn-batch-start").disabled = false;
+        document.getElementById("btn-batch-stop").disabled = true;
+        stopBatchPolling();
+      } else if (st.status === "error") {
+        statusText.textContent = `❌ 出错：${st.error}`;
+        statusText.style.color = "#f87171";
+        document.getElementById("btn-batch-start").disabled = false;
+        document.getElementById("btn-batch-stop").disabled = true;
+        stopBatchPolling();
+      }
+
+      const ov = st.overall || {};
+      if (ov.count > 0) {
+        document.getElementById("bk-rate").textContent = `${ov.success_rate.toFixed(1)}%`;
+        const modeLabel = st.pass_mode === "score"
+          ? `达标 ${ov.passed}/${ov.count} (≥${st.pass_threshold}) · 过线 ${ov.goal_rate}%`
+          : `抵达终点 ${ov.passed}/${ov.count} · ≥${st.pass_threshold}占 ${ov.score_rate}%`;
+        document.getElementById("bk-passed").textContent = modeLabel;
+        document.getElementById("bk-mean").textContent = ov.mean.toFixed(2);
+        document.getElementById("bk-std").textContent = `± ${ov.std.toFixed(2)}`;
+        document.getElementById("bk-max").textContent = ov.max.toFixed(1);
+        document.getElementById("bk-min").textContent = ov.min.toFixed(1);
+      }
+
+      drawBatchChart(st.by_difficulty || []);
+      renderBatchTable(st.episodes || []);
+    }
+
+    function drawBatchChart(groups) {
+      const cv = document.getElementById("batch-chart");
+      const ctx = cv.getContext("2d");
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#0b1120";
+      ctx.fillRect(0, 0, W, H);
+
+      if (!groups.length) {
+        ctx.fillStyle = "#64748b";
+        ctx.font = "13px sans-serif";
+        ctx.fillText("评测启动后将实时绘制各难度成功率与平均得分柱状对比图...", 24, H / 2);
+        return;
+      }
+
+      const pad = { l: 46, r: 22, t: 28, b: 44 };
+      const plotW = W - pad.l - pad.r;
+      const plotH = H - pad.t - pad.b;
+
+      // Grid lines (0%, 25%, 50%, 75%, 100%)
+      ctx.font = "11px sans-serif";
+      for (let p = 0; p <= 100; p += 25) {
+        const y = pad.t + plotH * (1 - p / 100);
+        ctx.strokeStyle = "rgba(148,163,184,0.18)";
+        ctx.beginPath();
+        ctx.moveTo(pad.l, y);
+        ctx.lineTo(W - pad.r, y);
+        ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText(`${p}%`, 10, y + 4);
+      }
+
+      const slotW = plotW / groups.length;
+      const barW = Math.min(34, slotW * 0.32);
+
+      groups.forEach((g, idx) => {
+        const cx = pad.l + slotW * (idx + 0.5);
+
+        // Bar 1: Success Rate (0..100%)
+        const h1 = (Math.max(0, Math.min(100, g.success_rate)) / 100) * plotH;
+        const x1 = cx - barW - 3;
+        const y1 = pad.t + plotH - h1;
+        ctx.fillStyle = "#10b981";
+        ctx.fillRect(x1, y1, barW, h1);
+        ctx.fillStyle = "#6ee7b7";
+        ctx.textAlign = "center";
+        ctx.fillText(`${g.success_rate.toFixed(0)}%`, x1 + barW / 2, y1 - 6);
+
+        // Bar 2: Mean Reward mapped to [0..330] -> [0..100%]
+        const normR = Math.max(0, Math.min(330, g.mean)) / 330;
+        const h2 = normR * plotH;
+        const x2 = cx + 3;
+        const y2 = pad.t + plotH - h2;
+        ctx.fillStyle = "#3b82f6";
+        ctx.fillRect(x2, y2, barW, h2);
+        ctx.fillStyle = "#93c5fd";
+        ctx.fillText(`${g.mean.toFixed(0)}`, x2 + barW / 2, y2 - 6);
+
+        // X label
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(g.name, cx, H - 16);
+      });
+
+      // Legend
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#10b981"; ctx.fillRect(W - 235, 8, 10, 10);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillText("成功率 (%)", W - 220, 17);
+      ctx.fillStyle = "#3b82f6"; ctx.fillRect(W - 135, 8, 10, 10);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillText("平均分 (满~330)", W - 120, 17);
+    }
+
+    function renderBatchTable(episodes) {
+      const tbody = document.getElementById("batch-tbody");
+      if (!episodes.length) return;
+      const rows = episodes.slice().reverse().map(ep => {
+        let badge;
+        if (ep.passed) {
+          badge = `<span class="badge-pass">✅ ${ep.outcome_label || "官方达标"}</span>`;
+        } else if (ep.reached_goal) {
+          badge = `<span class="badge-fail" style="background:rgba(245,158,11,0.16);color:#fcd34d;border-color:rgba(245,158,11,0.45);">⚠️ ${ep.outcome_label || "过线未达300"}</span>`;
+        } else {
+          badge = `<span class="badge-fail">${ep.timed_out ? "⏱" : "❌"} ${ep.outcome_label || "摔倒"}</span>`;
+        }
+        return `
+        <tr>
+          <td>${ep.index}</td>
+          <td>${ep.difficulty_name}</td>
+          <td><code>${ep.seed}</code></td>
+          <td style="color:#cbd5e1;">${(ep.landforms || []).join(" · ")}</td>
+          <td>${ep.steps} <span style="color:var(--muted);">(${ep.progress_pct ?? "-"}%)</span></td>
+          <td style="font-weight:700;color:${ep.passed ? "#34d399" : (ep.reached_goal ? "#fcd34d" : "#f87171")};">${ep.reward.toFixed(2)}</td>
+          <td>${badge}</td>
+          <td><button class="btn btn-sm" onclick="jumpToVisual('${ep.difficulty}', ${ep.seed})">🎬 回放</button></td>
+        </tr>`;
+      }).join("");
+      tbody.innerHTML = rows;
+    }
+
+    function jumpToVisual(diff, seed) {
+      switchMode("visual");
+      selectVisualDiff(diff);
+      document.getElementById("visual-seed").value = seed;
+      startVisualRun(false);
+    }
+
+    /* ==================== INIT ==================== */
+    window.addEventListener("DOMContentLoaded", async () => {
+      await loadPresets();
+      await scanModels();
+      await loadShowcase();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+{
+  "model_path": "tqc_route1_cvar.model",
+  "size_mb": 2.697,
+  "cpu_ms_per_step": 1.283,
+  "candidates": [
+    "tqc.model",
+    "tqc_soup.model",
+    "tqc_allterrain.model",
+    "tqc_bc_balanced.model"
+  ],
+  "dev_200_singles": {
+    "tqc.model": {
+      "passes": 188,
+      "pass_rate": 94.0,
+      "mean": 301.31,
+      "failed_count": 12
+    },
+    "tqc_soup.model": {
+      "passes": 174,
+      "pass_rate": 87.0,
+      "mean": 286.2,
+      "failed_count": 26
+    },
+    "tqc_allterrain.model": {
+      "passes": 178,
+      "pass_rate": 89.0,
+      "mean": 291.61,
+      "failed_count": 22
+    },
+    "tqc_bc_balanced.model": {
+      "passes": 180,
+      "pass_rate": 90.0,
+      "mean": 293.53,
+      "failed_count": 20
+    }
+  },
+  "dev_200_oracle_union": {
+    "passes": 200,
+    "pass_rate": 100.0
+  },
+  "collect_stats": {
+    "steps": 240000,
+    "episodes": 286,
+    "passes": 257,
+    "falls": 29,
+    "fail_buf_size": 1450,
+    "elapsed_sec": 129.3
+  },
+  "dev_grid_search": [
+    {
+      "cvar_alpha": 0.15,
+      "gate_margin": 0.0,
+      "passes": 185,
+      "pass_rate": 92.5,
+      "mean": 296.23
+    },
+    {
+      "cvar_alpha": 0.15,
+      "gate_margin": 1.5,
+      "passes": 185,
+      "pass_rate": 92.5,
+      "mean": 296.41
+    },
+    {
+      "cvar_alpha": 0.15,
+      "gate_margin": 3.0,
+      "passes": 187,
+      "pass_rate": 93.5,
+      "mean": 297.72
+    },
+    {
+      "cvar_alpha": 0.15,
+      "gate_margin": 5.0,
+      "passes": 188,
+      "pass_rate": 94.0,
+      "mean": 301.04
+    },
+    {
+      "cvar_alpha": 0.15,
+      "gate_margin": 8.0,
+      "passes": 189,
+      "pass_rate": 94.5,
+      "mean": 302.56
+    },
+    {
+      "cvar_alpha": 0.15,
+      "gate_margin": 12.0,
+      "passes": 189,
+      "pass_rate": 94.5,
+      "mean": 302.67
+    },
+    {
+      "cvar_alpha": 0.25,
+      "gate_margin": 0.0,
+      "passes": 186,
+      "pass_rate": 93.0,
+      "mean": 299.67
+    },
+    {
+      "cvar_alpha": 0.25,
+      "gate_margin": 1.5,
+      "passes": 186,
+      "pass_rate": 93.0,
+      "mean": 298.16
+    },
+    {
+      "cvar_alpha": 0.25,
+      "gate_margin": 3.0,
+      "passes": 187,
+      "pass_rate": 93.5,
+      "mean": 298.58
+    },
+    {
+      "cvar_alpha": 0.25,
+      "gate_margin": 5.0,
+      "passes": 188,
+      "pass_rate": 94.0,
+      "mean": 301.05
+    },
+    {
+      "cvar_alpha": 0.25,
+      "gate_margin": 8.0,
+      "passes": 189,
+      "pass_rate": 94.5,
+      "mean": 302.56
+    },
+    {
+      "cvar_alpha": 0.25,
+      "gate_margin": 12.0,
+      "passes": 189,
+      "pass_rate": 94.5,
+      "mean": 302.67
+    }
+  ],
+  "selected_gate": {
+    "cvar_alpha": 0.15,
+    "gate_margin": 12.0
+  },
+  "pdf_5": {
+    "n": 5,
+    "passes": 5,
+    "pass_rate": 100.0,
+    "mean": 314.88,
+    "std": 1.64,
+    "median": 315.21,
+    "min": 312.76,
+    "failed_seeds": []
+  },
+  "blind_600": {
+    "passes": 568,
+    "pass_rate": 94.67,
+    "mean": 302.02,
+    "1000_fresh": 142,
+    "1000_reuse": 141,
+    "2000_fresh": 144,
+    "2000_reuse": 141
+  },
+  "blind_1000": {
+    "n": 1000,
+    "passes": 909,
+    "pass_rate": 90.9,
+    "mean": 292.25,
+    "std": 73.84,
+    "median": 314.04,
+    "min": -85.29,
+    "failed_seeds": [
+      20002,
+      20006,
+      20008,
+      20010,
+      20022,
+      20088,
+      20094,
+      20102,
+      20109,
+      20122,
+      20132,
+      20144,
+      20163,
+      20180,
+      20191,
+      20193,
+      20202,
+      20203,
+      20206,
+      20233,
+      20239,
+      20244,
+      20247,
+      20248,
+      20255,
+      20263,
+      20269,
+      20274,
+      20291,
+      20296,
+      20299,
+      20329,
+      20330,
+      20332,
+      20349,
+      20364,
+      20381,
+      20385,
+      20406,
+      20422,
+      20434,
+      20445,
+      20449,
+      20451,
+      20455,
+      20460,
+      20480,
+      20498,
+      20523,
+      20532,
+      20536,
+      20548,
+      20563,
+      20577,
+      20583,
+      20626,
+      20628,
+      20642,
+      20651,
+      20656,
+      20669,
+      20674,
+      20696,
+      20705,
+      20707,
+      20709,
+      20710,
+      20712,
+      20727,
+      20757,
+      20766,
+      20770,
+      20782,
+      20784,
+      20786,
+      20790,
+      20801,
+      20847,
+      20851,
+      20870,
+      20876,
+      20882,
+      20890,
+      20901,
+      20916,
+      20948,
+      20951,
+      20969,
+      20970,
+      20988,
+      20995
+    ]
+  },
+  "grand_1600": {
+    "passes": 1477,
+    "pass_rate": 92.31,
+    "mean": 295.92
+  }
+}

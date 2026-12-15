@@ -1,0 +1,12 @@
+# Core RL & Evaluation Dependencies
+# Note for fresh Windows without Visual C++ Build Tools:
+#   Prefer `setup_windows.bat` or `conda env create -f environment.yml`
+#   so Box2D is installed from prebuilt binaries without local C++ compilation.
+torch>=2.0.0,<2.6.0
+numpy>=1.22.0,<2.0.0
+gymnasium>=0.29.0
+Box2D>=2.3.10
+pygame-ce>=2.5.0
+pillow>=9.0.0
+matplotlib>=3.6.0
+imageio>=2.30.0

@@ -1,0 +1,660 @@
+[
+  {
+    "timestamp": "2026-12-03 00:38:02",
+    "tag": "Stage2_Champion_Baseline",
+    "model": "tqc_stage2.model",
+    "elapsed_sec": 88.0,
+    "pdf_5": {
+      "count": 5,
+      "mean": 188.42,
+      "std": 155.73,
+      "median": 311.79,
+      "min": -36.76,
+      "max": 317.86,
+      "pass_300": 60.0,
+      "passed": 3
+    },
+    "pdf_5_rewards": [
+      317.86,
+      311.79,
+      36.4,
+      -36.76,
+      312.8
+    ],
+    "hardcore_50": {
+      "count": 50,
+      "mean": 239.63,
+      "std": 129.37,
+      "median": 312.26,
+      "min": -71.69,
+      "max": 320.23,
+      "pass_300": 74.0,
+      "passed": 37
+    },
+    "landforms_8": {
+      "normal": {
+        "name": "L1 简单标准",
+        "mean": 324.22,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "medium": {
+        "name": "L2 进阶综合",
+        "mean": 319.12,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "hardcore": {
+        "name": "L3 官方困难",
+        "mean": 209.75,
+        "pass_300": 60.0,
+        "passed": 6,
+        "count": 10
+      },
+      "stumps": {
+        "name": "专项·木桩",
+        "mean": 37.97,
+        "pass_300": 0.0,
+        "passed": 0,
+        "count": 10
+      },
+      "stairs": {
+        "name": "专项·楼梯",
+        "mean": 293.01,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "pits": {
+        "name": "专项·深坑",
+        "mean": 317.46,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "hills": {
+        "name": "专项·崎岖山地",
+        "mean": 323.45,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "extreme": {
+        "name": "L5 极限混合",
+        "mean": 26.01,
+        "pass_300": 0.0,
+        "passed": 0,
+        "count": 10
+      }
+    },
+    "landforms_8_overall_pass": 68.8,
+    "landforms_8_overall_mean": 231.37,
+    "solvable_7_avg_pass": 78.6
+  },
+  {
+    "timestamp": "2026-12-03 01:58:11",
+    "tag": "Stage3B_StumpBest_1M",
+    "model": "tqc_stump.model",
+    "elapsed_sec": 45.9,
+    "pdf_5": {
+      "count": 5,
+      "mean": 315.62,
+      "std": 3.11,
+      "median": 316.25,
+      "min": 310.68,
+      "max": 320.28,
+      "pass_300": 100.0,
+      "passed": 5
+    },
+    "pdf_5_rewards": [
+      316.25,
+      314.5,
+      316.38,
+      320.28,
+      310.68
+    ],
+    "hardcore_50": {
+      "count": 50,
+      "mean": 250.63,
+      "std": 106.64,
+      "median": 313.48,
+      "min": -23.26,
+      "max": 319.33,
+      "pass_300": 70.0,
+      "passed": 35
+    },
+    "landforms_8": {
+      "normal": {
+        "name": "L1 简单标准",
+        "mean": 326.0,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "medium": {
+        "name": "L2 进阶综合",
+        "mean": 321.34,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "hardcore": {
+        "name": "L3 官方困难",
+        "mean": 258.92,
+        "pass_300": 80.0,
+        "passed": 8,
+        "count": 10
+      },
+      "stumps": {
+        "name": "专项·木桩",
+        "mean": 228.26,
+        "pass_300": 30.0,
+        "passed": 3,
+        "count": 10
+      },
+      "stairs": {
+        "name": "专项·楼梯",
+        "mean": 295.49,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "pits": {
+        "name": "专项·深坑",
+        "mean": 317.49,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "hills": {
+        "name": "专项·崎岖山地",
+        "mean": 325.69,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "extreme": {
+        "name": "L5 极限混合",
+        "mean": 83.76,
+        "pass_300": 20.0,
+        "passed": 2,
+        "count": 10
+      }
+    },
+    "landforms_8_overall_pass": 77.5,
+    "landforms_8_overall_mean": 269.62,
+    "solvable_7_avg_pass": 85.7
+  },
+  {
+    "timestamp": "2026-12-03 01:59:02",
+    "tag": "Stage3B_HCBest_700k",
+    "model": "tqc_hc_best.model",
+    "elapsed_sec": 47.1,
+    "pdf_5": {
+      "count": 5,
+      "mean": 317.01,
+      "std": 2.48,
+      "median": 316.43,
+      "min": 314.24,
+      "max": 320.89,
+      "pass_300": 100.0,
+      "passed": 5
+    },
+    "pdf_5_rewards": [
+      320.89,
+      314.24,
+      314.8,
+      318.66,
+      316.43
+    ],
+    "hardcore_50": {
+      "count": 50,
+      "mean": 212.45,
+      "std": 133.83,
+      "median": 312.91,
+      "min": -73.82,
+      "max": 320.24,
+      "pass_300": 58.0,
+      "passed": 29
+    },
+    "landforms_8": {
+      "normal": {
+        "name": "L1 简单标准",
+        "mean": 324.81,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "medium": {
+        "name": "L2 进阶综合",
+        "mean": 300.78,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "hardcore": {
+        "name": "L3 官方困难",
+        "mean": 254.51,
+        "pass_300": 70.0,
+        "passed": 7,
+        "count": 10
+      },
+      "stumps": {
+        "name": "专项·木桩",
+        "mean": 131.66,
+        "pass_300": 10.0,
+        "passed": 1,
+        "count": 10
+      },
+      "stairs": {
+        "name": "专项·楼梯",
+        "mean": 322.75,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "pits": {
+        "name": "专项·深坑",
+        "mean": 317.54,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "hills": {
+        "name": "专项·崎岖山地",
+        "mean": 325.21,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "extreme": {
+        "name": "L5 极限混合",
+        "mean": 82.32,
+        "pass_300": 10.0,
+        "passed": 1,
+        "count": 10
+      }
+    },
+    "landforms_8_overall_pass": 72.5,
+    "landforms_8_overall_mean": 257.45,
+    "solvable_7_avg_pass": 81.4
+  },
+  {
+    "timestamp": "2026-12-03 04:28:32",
+    "tag": "Stage4_Posture_FailReplay_CAPS_2M",
+    "model": "tqc_stage4.model",
+    "elapsed_sec": 49.0,
+    "pdf_5": {
+      "count": 5,
+      "mean": 315.46,
+      "std": 1.77,
+      "median": 314.96,
+      "min": 313.29,
+      "max": 318.44,
+      "pass_300": 100.0,
+      "passed": 5
+    },
+    "pdf_5_rewards": [
+      316.25,
+      313.29,
+      314.96,
+      318.44,
+      314.34
+    ],
+    "hardcore_50": {
+      "count": 50,
+      "mean": 280.03,
+      "std": 93.48,
+      "median": 313.01,
+      "min": -59.03,
+      "max": 317.53,
+      "pass_300": 88.0,
+      "passed": 44
+    },
+    "landforms_8": {
+      "normal": {
+        "name": "L1 简单标准",
+        "mean": 327.44,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "medium": {
+        "name": "L2 进阶综合",
+        "mean": 271.6,
+        "pass_300": 80.0,
+        "passed": 8,
+        "count": 10
+      },
+      "hardcore": {
+        "name": "L3 官方困难",
+        "mean": 285.14,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "stumps": {
+        "name": "专项·木桩",
+        "mean": 205.29,
+        "pass_300": 0.0,
+        "passed": 0,
+        "count": 10
+      },
+      "stairs": {
+        "name": "专项·楼梯",
+        "mean": 320.2,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "pits": {
+        "name": "专项·深坑",
+        "mean": 317.2,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "hills": {
+        "name": "专项·崎岖山地",
+        "mean": 325.27,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "extreme": {
+        "name": "L5 极限混合",
+        "mean": 113.53,
+        "pass_300": 10.0,
+        "passed": 1,
+        "count": 10
+      }
+    },
+    "landforms_8_overall_pass": 72.5,
+    "landforms_8_overall_mean": 270.71,
+    "solvable_7_avg_pass": 81.4
+  },
+  {
+    "timestamp": "2026-12-03 06:29:15",
+    "tag": "Stage5_CompBest_2.5M",
+    "model": "tqc_stage5.model",
+    "elapsed_sec": 47.5,
+    "pdf_5": {
+      "count": 5,
+      "mean": 314.63,
+      "std": 1.43,
+      "median": 314.02,
+      "min": 312.97,
+      "max": 316.88,
+      "pass_300": 100.0,
+      "passed": 5
+    },
+    "pdf_5_rewards": [
+      315.66,
+      313.64,
+      312.97,
+      316.88,
+      314.02
+    ],
+    "hardcore_50": {
+      "count": 50,
+      "mean": 253.25,
+      "std": 110.74,
+      "median": 310.55,
+      "min": -79.97,
+      "max": 319.93,
+      "pass_300": 74.0,
+      "passed": 37
+    },
+    "landforms_8": {
+      "normal": {
+        "name": "L1 简单标准",
+        "mean": 327.0,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "medium": {
+        "name": "L2 进阶综合",
+        "mean": 318.18,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "hardcore": {
+        "name": "L3 官方困难",
+        "mean": 218.17,
+        "pass_300": 70.0,
+        "passed": 7,
+        "count": 10
+      },
+      "stumps": {
+        "name": "专项·木桩",
+        "mean": 169.41,
+        "pass_300": 0.0,
+        "passed": 0,
+        "count": 10
+      },
+      "stairs": {
+        "name": "专项·楼梯",
+        "mean": 283.01,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "pits": {
+        "name": "专项·深坑",
+        "mean": 276.99,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "hills": {
+        "name": "专项·崎岖山地",
+        "mean": 325.57,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "extreme": {
+        "name": "L5 极限混合",
+        "mean": 81.32,
+        "pass_300": 20.0,
+        "passed": 2,
+        "count": 10
+      }
+    },
+    "landforms_8_overall_pass": 71.2,
+    "landforms_8_overall_mean": 249.96,
+    "solvable_7_avg_pass": 78.6
+  },
+  {
+    "timestamp": "2026-12-03 06:30:09",
+    "tag": "Stage5_HCBest_2.6M",
+    "model": "tqc_stage5_hc.model",
+    "elapsed_sec": 49.6,
+    "pdf_5": {
+      "count": 5,
+      "mean": 314.3,
+      "std": 1.83,
+      "median": 314.38,
+      "min": 311.19,
+      "max": 316.84,
+      "pass_300": 100.0,
+      "passed": 5
+    },
+    "pdf_5_rewards": [
+      314.38,
+      311.19,
+      315.02,
+      316.84,
+      314.08
+    ],
+    "hardcore_50": {
+      "count": 50,
+      "mean": 270.92,
+      "std": 100.05,
+      "median": 312.56,
+      "min": -29.8,
+      "max": 319.51,
+      "pass_300": 84.0,
+      "passed": 42
+    },
+    "landforms_8": {
+      "normal": {
+        "name": "L1 简单标准",
+        "mean": 327.12,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "medium": {
+        "name": "L2 进阶综合",
+        "mean": 316.9,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "hardcore": {
+        "name": "L3 官方困难",
+        "mean": 245.18,
+        "pass_300": 80.0,
+        "passed": 8,
+        "count": 10
+      },
+      "stumps": {
+        "name": "专项·木桩",
+        "mean": 220.05,
+        "pass_300": 0.0,
+        "passed": 0,
+        "count": 10
+      },
+      "stairs": {
+        "name": "专项·楼梯",
+        "mean": 299.46,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "pits": {
+        "name": "专项·深坑",
+        "mean": 276.91,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "hills": {
+        "name": "专项·崎岖山地",
+        "mean": 325.09,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "extreme": {
+        "name": "L5 极限混合",
+        "mean": 64.08,
+        "pass_300": 10.0,
+        "passed": 1,
+        "count": 10
+      }
+    },
+    "landforms_8_overall_pass": 71.2,
+    "landforms_8_overall_mean": 259.35,
+    "solvable_7_avg_pass": 80.0
+  },
+  {
+    "timestamp": "2026-12-03 06:35:00",
+    "tag": "Stage6_ModelSoup_0.75S4_0.25S5",
+    "model": "tqc_soup.model",
+    "elapsed_sec": 49.8,
+    "pdf_5": {
+      "count": 5,
+      "mean": 315.85,
+      "std": 1.69,
+      "median": 316.58,
+      "min": 313.62,
+      "max": 318.19,
+      "pass_300": 100.0,
+      "passed": 5
+    },
+    "pdf_5_rewards": [
+      316.63,
+      313.62,
+      314.21,
+      318.19,
+      316.58
+    ],
+    "hardcore_50": {
+      "count": 50,
+      "mean": 306.31,
+      "std": 41.8,
+      "median": 314.68,
+      "min": 39.45,
+      "max": 319.27,
+      "pass_300": 96.0,
+      "passed": 48
+    },
+    "landforms_8": {
+      "normal": {
+        "name": "L1 简单标准",
+        "mean": 328.36,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "medium": {
+        "name": "L2 进阶综合",
+        "mean": 278.29,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "hardcore": {
+        "name": "L3 官方困难",
+        "mean": 295.9,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "stumps": {
+        "name": "专项·木桩",
+        "mean": 243.54,
+        "pass_300": 10.0,
+        "passed": 1,
+        "count": 10
+      },
+      "stairs": {
+        "name": "专项·楼梯",
+        "mean": 320.93,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "pits": {
+        "name": "专项·深坑",
+        "mean": 286.91,
+        "pass_300": 90.0,
+        "passed": 9,
+        "count": 10
+      },
+      "hills": {
+        "name": "专项·崎岖山地",
+        "mean": 326.22,
+        "pass_300": 100.0,
+        "passed": 10,
+        "count": 10
+      },
+      "extreme": {
+        "name": "L5 极限混合",
+        "mean": 80.17,
+        "pass_300": 20.0,
+        "passed": 2,
+        "count": 10
+      }
+    },
+    "landforms_8_overall_pass": 75.0,
+    "landforms_8_overall_mean": 270.04,
+    "solvable_7_avg_pass": 82.9
+  }
+]

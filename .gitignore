@@ -1,0 +1,44 @@
+# Python / OS / IDE caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Large training checkpoints & TensorBoard logs (keep locally, never push)
+*.pt
+*.pth
+runs/
+results_stage1/
+
+# Ignore all model weights by default, then whitelist only the 8 curated models
+*.model
+!tqc.model
+!tqc_allterrain.model
+!tqc_cruise_distill.model
+!tqc_stump_pro.model
+!tqc_stage1.model
+!tqc_soup.model
+!tqc_route1_cvar.model
+!tqc_uag_mbpo_fork.model
+
+# Presentation drafts, slides, scripts & local diagnostic artifacts
+*.pptx
+*.pdf
+汇报逐页讲稿_30分钟版.md
+presentation_notes.md
+build_report_pptx.py
+make_ppt_figures.py
+eval_uag_for_ppt.py
+
+# Results directory: ignore bulky logs/snapshots/previews, keep only showcase GIF & key JSONs
+results/*
+!results/showcase_success.gif
+!results/hardcore_hard_seeds.json
+!results/route1_baseline_report.json
+!results/uag_ppt_diagnostics.json
+!results/eval_summary.json
+!results/experiments.json

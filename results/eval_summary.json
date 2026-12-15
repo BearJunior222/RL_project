@@ -1,0 +1,308 @@
+{
+  "model_path": "tqc.model",
+  "model_size_kb": 295.23,
+  "agent_class": "train.Agent",
+  "zero_arg_torch_load_ok": true,
+  "pdf_seeds_eval": {
+    "num_seeds": 5,
+    "mean": 316.091,
+    "std": 2.199,
+    "median": 314.472,
+    "min": 314.2,
+    "max": 319.301,
+    "pass_rate_300": 100.0,
+    "pass_rate_250": 100.0,
+    "mean_length": 845.4,
+    "per_seed": [
+      {
+        "seed": 1,
+        "reward": 318.195,
+        "steps": 858
+      },
+      {
+        "seed": 3,
+        "reward": 314.289,
+        "steps": 853
+      },
+      {
+        "seed": 5,
+        "reward": 314.472,
+        "steps": 852
+      },
+      {
+        "seed": 7,
+        "reward": 319.301,
+        "steps": 828
+      },
+      {
+        "seed": 9,
+        "reward": 314.2,
+        "steps": 836
+      }
+    ]
+  },
+  "unseen_seeds_eval": {
+    "num_seeds": 50,
+    "mean": 288.341,
+    "std": 76.941,
+    "median": 314.592,
+    "min": -1.656,
+    "max": 320.362,
+    "pass_rate_300": 88.0,
+    "pass_rate_250": 88.0,
+    "mean_length": 816.7,
+    "per_seed": [
+      {
+        "seed": 1000,
+        "reward": 317.411,
+        "steps": 841
+      },
+      {
+        "seed": 1001,
+        "reward": 316.66,
+        "steps": 850
+      },
+      {
+        "seed": 1002,
+        "reward": 315.968,
+        "steps": 846
+      },
+      {
+        "seed": 1003,
+        "reward": 190.295,
+        "steps": 822
+      },
+      {
+        "seed": 1004,
+        "reward": 311.876,
+        "steps": 886
+      },
+      {
+        "seed": 1005,
+        "reward": 316.839,
+        "steps": 851
+      },
+      {
+        "seed": 1006,
+        "reward": 318.586,
+        "steps": 829
+      },
+      {
+        "seed": 1007,
+        "reward": 316.414,
+        "steps": 814
+      },
+      {
+        "seed": 1008,
+        "reward": 312.807,
+        "steps": 854
+      },
+      {
+        "seed": 1009,
+        "reward": 315.653,
+        "steps": 852
+      },
+      {
+        "seed": 1010,
+        "reward": 315.346,
+        "steps": 855
+      },
+      {
+        "seed": 1011,
+        "reward": 317.318,
+        "steps": 851
+      },
+      {
+        "seed": 1012,
+        "reward": 312.284,
+        "steps": 866
+      },
+      {
+        "seed": 1013,
+        "reward": 315.816,
+        "steps": 835
+      },
+      {
+        "seed": 1014,
+        "reward": 51.199,
+        "steps": 431
+      },
+      {
+        "seed": 1015,
+        "reward": 317.773,
+        "steps": 821
+      },
+      {
+        "seed": 1016,
+        "reward": 315.536,
+        "steps": 812
+      },
+      {
+        "seed": 1017,
+        "reward": 314.094,
+        "steps": 832
+      },
+      {
+        "seed": 1018,
+        "reward": -1.656,
+        "steps": 309
+      },
+      {
+        "seed": 1019,
+        "reward": 313.953,
+        "steps": 877
+      },
+      {
+        "seed": 1020,
+        "reward": 319.892,
+        "steps": 816
+      },
+      {
+        "seed": 1021,
+        "reward": 314.028,
+        "steps": 882
+      },
+      {
+        "seed": 1022,
+        "reward": 181.269,
+        "steps": 758
+      },
+      {
+        "seed": 1023,
+        "reward": 314.418,
+        "steps": 891
+      },
+      {
+        "seed": 1024,
+        "reward": 92.641,
+        "steps": 548
+      },
+      {
+        "seed": 1025,
+        "reward": 318.332,
+        "steps": 829
+      },
+      {
+        "seed": 1026,
+        "reward": 314.325,
+        "steps": 864
+      },
+      {
+        "seed": 1027,
+        "reward": 315.989,
+        "steps": 819
+      },
+      {
+        "seed": 1028,
+        "reward": 316.349,
+        "steps": 834
+      },
+      {
+        "seed": 1029,
+        "reward": 319.265,
+        "steps": 819
+      },
+      {
+        "seed": 1030,
+        "reward": 313.347,
+        "steps": 869
+      },
+      {
+        "seed": 1031,
+        "reward": 34.816,
+        "steps": 419
+      },
+      {
+        "seed": 1032,
+        "reward": 314.654,
+        "steps": 880
+      },
+      {
+        "seed": 1033,
+        "reward": 319.403,
+        "steps": 822
+      },
+      {
+        "seed": 1034,
+        "reward": 316.06,
+        "steps": 859
+      },
+      {
+        "seed": 1035,
+        "reward": 314.53,
+        "steps": 867
+      },
+      {
+        "seed": 1036,
+        "reward": 320.362,
+        "steps": 827
+      },
+      {
+        "seed": 1037,
+        "reward": 314.357,
+        "steps": 869
+      },
+      {
+        "seed": 1038,
+        "reward": 312.854,
+        "steps": 873
+      },
+      {
+        "seed": 1039,
+        "reward": 309.945,
+        "steps": 900
+      },
+      {
+        "seed": 1040,
+        "reward": 314.349,
+        "steps": 851
+      },
+      {
+        "seed": 1041,
+        "reward": 312.494,
+        "steps": 861
+      },
+      {
+        "seed": 1042,
+        "reward": 317.382,
+        "steps": 829
+      },
+      {
+        "seed": 1043,
+        "reward": 315.498,
+        "steps": 871
+      },
+      {
+        "seed": 1044,
+        "reward": 314.765,
+        "steps": 848
+      },
+      {
+        "seed": 1045,
+        "reward": 316.275,
+        "steps": 854
+      },
+      {
+        "seed": 1046,
+        "reward": 312.528,
+        "steps": 902
+      },
+      {
+        "seed": 1047,
+        "reward": 312.325,
+        "steps": 884
+      },
+      {
+        "seed": 1048,
+        "reward": 311.897,
+        "steps": 890
+      },
+      {
+        "seed": 1049,
+        "reward": 308.519,
+        "steps": 865
+      }
+    ]
+  },
+  "eval_elapsed_sec": 49.4
+}

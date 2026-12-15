@@ -1,0 +1,16 @@
+name: rl_project
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy>=1.23,<2.0
+  - pybox2d>=2.3.10
+  - pygame>=2.5
+  - pillow>=9.0
+  - matplotlib>=3.6
+  - imageio>=2.30
+  - pip:
+      - gymnasium>=0.29.0
+      - torch>=2.0.0,<2.6.0
