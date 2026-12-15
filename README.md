@@ -1,9 +1,9 @@
-Reinforcement Learning Project
+# Reinforcement Learning Project
 
 纯 PyTorch 实现的 `BipedalWalker-v3 (hardcore=True)` 连续控制强化学习完整工程，包含：
-- **核心训练源码**：单文件截断分位数评论家 **TQC** (`train.py`)、物理引导木桩专家与防遗忘蒸馏 (`stump_expert.py` / `supervised_stump_finetune.py` / `train_super_champion.py`)、路线 1 **CVaR 风险门控集成** (`build_route1_cvar_ensemble.py`) 与路线 4 **3-MLP 不确定性感知世界模型前瞻 `UAG-MBPO-FORK`** (`train_uag_mbpo_fork.py`)；
-- **精选 8 个跨平台纯 CPU 模型权重**：覆盖官方 Hardcore 总冠军、8 档全地貌总冠军、22 连桩专精冠军及各阶段演化/前沿原型；
-- **零 Web 框架依赖本地可视化与多地貌评测平台**：实时 MJPEG 视频流、4 关节力矩条、世界模型安全遥测条、8 档预设难度 + 自定义地形、支持外部独立模型自动适配对比。
+- **核心训练源码**
+- **精选 8 个跨平台纯 CPU 模型权重**
+- **零 Web 框架依赖本地可视化与多地貌评测平台**
 
 ---
 
@@ -24,7 +24,7 @@ Reinforcement Learning Project
 
 ---
 
-## 二、在其他 Windows 电脑上快速部署
+## 二、在Windows上快速部署
 
 本仓库已针对性提供**一键零编译脚本**：
 
@@ -75,7 +75,7 @@ python evaluate.py --model tqc.model
 python benchmark_all.py --model tqc.model --tag stage9b
 ```
 
-### 核心训练复现命令（建议 NVIDIA GPU）
+### 复现
 ```bash
 # 1. 主线 TQC 从零训练（纯官方 Hardcore）
 python train.py --total-steps 1200000 --fall-penalty -5.0 --top-quantiles-to-drop-per-net 2 --save-path tqc_stage1.model
@@ -87,11 +87,6 @@ python train.py --total-steps 3800000 --hardcore-hard-seeds results/hardcore_har
 python stump_expert.py
 python train_super_champion.py
 
-# 4. 路线 1：CVaR 风险门控集成基线（~25 分钟）
-python build_route1_cvar_ensemble.py --collect-steps 240000 --critic-updates 100000
-
-# 5. 路线 4：UAG-MBPO-FORK（3-MLP 物理分解概率世界模型 + Reliable MBPO + 2-Step CVaR-FORK）
-python train_uag_mbpo_fork.py --total-steps 3000000 --batch-size 256 --updates-per-step 2 --policy-delay 2 --wm-update-freq 2
 ```
 
 ---
