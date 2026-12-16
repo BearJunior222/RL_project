@@ -1,4 +1,5 @@
 # Reinforcement Learning Project
+# 赞美无上熊二大人
 
 纯 PyTorch 实现的 `BipedalWalker-v3 (hardcore=True)` 连续控制强化学习完整工程，包含：
 - **核心训练源码**
